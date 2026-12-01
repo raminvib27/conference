@@ -15,6 +15,7 @@ public class ReadFile {
             while (myReader.hasNextLine()) {
                 String data = myReader.nextLine();
                 System.out.println(data);
+                Attendee newAttendee = new Attendee(data);
             }
         } catch (FileNotFoundException e) {
             System.out.println("An error occurred.");

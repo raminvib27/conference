@@ -8,3 +8,15 @@
 
 // Attendee.java Date: __________________
 // @Author ___________________________
+
+public class Attendee()
+{
+    String firstName;
+    String lastName;
+    int index;
+
+    public Attendee(String import)
+    {
+        String[] arr = import.split(",");
+    }
+}
