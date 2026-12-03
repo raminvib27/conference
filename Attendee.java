@@ -9,14 +9,43 @@
 // Attendee.java Date: __________________
 // @Author ___________________________
 
+import java.io.File; // Import the File class
+import java.io.FileNotFoundException; // Import this class to handle errors
+import java.util.Scanner; // Import the Scanner class to read text files
+
 public class Attendee()
 {
-    String firstName;
-    String lastName;
-    int index;
+    private int index;
+    private String nameLast;
+    private String nameFirst;
+    private String company;
 
     public Attendee(String import)
     {
         String[] arr = import.split(",");
+
+        index = Integer.parseInt(arr[0])
+        nameLast = arr[1];
+        nameFirst = arr[2];
+        company = arr[3];
+
+        File myObj = new File("companies.csv");
+
+        // try-with-resources: Scanner will be closed automatically
+        try (Scanner myReader = new Scanner(myObj)) {
+            while (myReader.hasNextLine()) {
+                String data = myReader.nextLine();
+                System.out.println(data);
+                Attendee newAttendee = new Attendee(data);
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("An error occurred.");
+            e.printStackTrace();
+        }
+    }
+
+    String toString()
+    {
+        return (index + ". " nameFirst + " " + nameLast + "\nCompany: ");
     }
 }
