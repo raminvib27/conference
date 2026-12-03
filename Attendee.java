@@ -19,6 +19,7 @@ public class Attendee()
     private String nameLast;
     private String nameFirst;
     private String company;
+    private int indexCompany
 
     public Attendee(String import)
     {
@@ -27,7 +28,7 @@ public class Attendee()
         index = Integer.parseInt(arr[0])
         nameLast = arr[1];
         nameFirst = arr[2];
-        company = arr[3];
+        int tempCompany = Integer.parseInt(arr[3]);
 
         File myObj = new File("companies.csv");
 
@@ -35,8 +36,12 @@ public class Attendee()
         try (Scanner myReader = new Scanner(myObj)) {
             while (myReader.hasNextLine()) {
                 String data = myReader.nextLine();
-                System.out.println(data);
-                Attendee newAttendee = new Attendee(data);
+                String[] arr2 = import.split(",");
+                if (Integer.parseInt(arr2[0]).equals(tempCompany))
+                {
+                    company = arr2[1];
+                    indexCompany = Integer.parseInt(arr2[0]);
+                }
             }
         } catch (FileNotFoundException e) {
             System.out.println("An error occurred.");
@@ -46,6 +51,6 @@ public class Attendee()
 
     String toString()
     {
-        return (index + ". " nameFirst + " " + nameLast + "\nCompany: ");
+        return (index + ". " nameFirst + " " + nameLast + "\nCompany: " + company);
     }
 }
