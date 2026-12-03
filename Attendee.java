@@ -19,7 +19,7 @@ public class Attendee()
     private String nameLast;
     private String nameFirst;
     private String company;
-    private int indexCompany
+    private int indexCompany;
 
     public Attendee(String import)
     {
@@ -36,7 +36,7 @@ public class Attendee()
         try (Scanner myReader = new Scanner(myObj)) {
             while (myReader.hasNextLine()) {
                 String data = myReader.nextLine();
-                String[] arr2 = import.split(",");
+                String[] arr2 = data.split(",");
                 if (Integer.parseInt(arr2[0]).equals(tempCompany))
                 {
                     company = arr2[1];
